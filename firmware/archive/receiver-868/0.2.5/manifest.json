@@ -1,0 +1,16 @@
+{
+  "name": "SkyPulse receiver (868 MHz: UK, Europe) 0.2.5",
+  "version": "0.2.5",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "skypulse-receiver-868-0.2.5.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

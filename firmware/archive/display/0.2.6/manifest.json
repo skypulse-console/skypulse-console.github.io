@@ -1,0 +1,16 @@
+{
+  "name": "SkyPulse display 0.2.6",
+  "version": "0.2.6",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        {
+          "path": "skypulse-display-0.2.6.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

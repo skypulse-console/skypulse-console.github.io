@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyPulse Console versions</title>
+<meta name="description" content="Every SkyPulse Console firmware version, what changed, and how to install an earlier one.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b1220; color: #e8eefb; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 60px 22px 80px; }
+  .brand { font-weight: 800; letter-spacing: .14em; font-size: 15px; color: #ffcc66; text-transform: uppercase; text-decoration: none; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 10px 0 14px; }
+  h2 { font-size: 22px; margin: 0 0 6px; }
+  h3 { font-size: 18px; margin: 18px 0 4px; }
+  .card { background: #121b2e; border: 1px solid #22304d; border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .card ul { color: #c9d5ec; margin: 6px 0 14px; padding-left: 22px; }
+  .devs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dev { display: flex; align-items: center; gap: 10px; background: #0e1626; border: 1px solid #22304d; border-radius: 10px; padding: 8px 12px; }
+  .dev span { color: #9fb0cf; font-size: 15px; }
+  button { background: #5ab0ff; color: #08111f; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .badge { font-size: 13px; background: rgba(74,222,128,.15); color: #4ade80; border-radius: 99px; padding: 2px 10px; vertical-align: middle; }
+  .steps { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.4); border-radius: 12px; padding: 14px 20px; color: #f3e3bf; }
+  .steps ol { margin: 6px 0 0; padding-left: 22px; }
+  .note { color: #9fb0cf; font-size: 15px; }
+  a { color: #5ab0ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./">SkyPulse Console</a>
+  <h1>Versions</h1>
+  <p>Your receiver and display install new versions by themselves overnight. You can switch this off on the receiver's settings page under <b>Updates</b>, and install updates when you choose with <b>Install updates now</b>.</p>
+  <div class="steps"><b>Going back to an earlier version</b>
+    <ol>
+      <li>On the receiver's settings page, switch <b>Automatic updates</b> off first. Otherwise the board updates itself again overnight.</li>
+      <li>Plug the board into a computer with a USB data cable, and press its button below in Chrome or Edge.</li>
+      <li>When asked whether to erase the device, choose <b>not</b> to erase it. Your settings are then kept.</li>
+    </ol>
+  </div>
+<section class="card"><h2>Version 0.2.6 <span class="badge">Latest</span></h2><ul><li>New Updates section on the receiver&#x27;s settings page: switch automatic updates on or off for the receiver and every display, or install the newest version now.</li><li>Every version is now kept on the website, so you can go back to an earlier one.</li></ul><div class="devs"><div class="dev"><span>Receiver 868 MHz</span><esp-web-install-button manifest="firmware/archive/receiver-868/0.2.6/manifest.json"><button slot="activate">Install 0.2.6</button></esp-web-install-button></div><div class="dev"><span>Receiver 915 MHz</span><esp-web-install-button manifest="firmware/archive/receiver-915/0.2.6/manifest.json"><button slot="activate">Install 0.2.6</button></esp-web-install-button></div><div class="dev"><span>Display</span><esp-web-install-button manifest="firmware/archive/display/0.2.6/manifest.json"><button slot="activate">Install 0.2.6</button></esp-web-install-button></div></div></section>
+<section class="card"><h2>Version 0.2.5</h2><ul><li>Renamed to SkyPulse Console. The setup Wi-Fi networks are now called SkyPulse Console Receiver Setup and SkyPulse Console Display Setup.</li></ul><div class="devs"><div class="dev"><span>Receiver 868 MHz</span><esp-web-install-button manifest="firmware/archive/receiver-868/0.2.5/manifest.json"><button slot="activate">Install 0.2.5</button></esp-web-install-button></div><div class="dev"><span>Receiver 915 MHz</span><esp-web-install-button manifest="firmware/archive/receiver-915/0.2.5/manifest.json"><button slot="activate">Install 0.2.5</button></esp-web-install-button></div><div class="dev"><span>Display</span><esp-web-install-button manifest="firmware/archive/display/0.2.5/manifest.json"><button slot="activate">Install 0.2.5</button></esp-web-install-button></div></div></section>
+  <h2 style="margin-top:34px">Earlier changes</h2>
+  <p class="note">These versions were released before versions were kept, so they can't be installed any more.</p>
+<h3>Version 0.2.4</h3><ul><li>Choose your units: °C or °F; mph, km/h, m/s or knots; mm or inches; hPa or inHg.</li><li>Calibration for temperature, humidity, wind speed, wind direction and rain.</li><li>Rain before SkyPulse: enter month totals from before you installed, so this month, this year and the 12-month chart are complete.</li></ul><h3>Version 0.2.3</h3><ul><li>Setup screens on the display for joining Wi-Fi and finding the receiver.</li></ul><h3>Version 0.2.2</h3><ul><li>Signal strength on the settings page; forecast credit moved so it no longer overlaps the moon phase.</li></ul>
+  <p style="margin-top:40px"><a href="./">Back to SkyPulse Console</a> · <a href="./#install">Install the latest version</a></p>
+</div>
+</body>
+</html>
