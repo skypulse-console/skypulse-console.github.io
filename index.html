@@ -133,6 +133,7 @@
     <div class="card feat"><h3 data-icon="🌤️">A living sky</h3><p>16 sky scenes for day, dusk and night, clear to stormy. Rain and snow animate when your gauge is tipping, and the light follows the sun at your exact location.</p></div>
     <div class="card feat"><h3 data-icon="📅">Forecast and rain alerts</h3><p>A 4-day forecast for your location, plus a warning when rain is due in the next 3 hours. Your own sensors correct it: measured sunshine and rain beat the forecast.</p></div>
     <div class="card feat"><h3 data-icon="📈">Tap for charts</h3><p>Tap any reading on the touchscreen for its chart: 24 hours of temperature, humidity, wind, pressure and rain rate. Rain for the last 10 days and 12 months. Today's top gust and when it happened, and the heaviest rain rate.</p></div>
+    <div class="card feat"><h3 data-icon="📏">Your units, your calibration</h3><p>°C or °F, mph, km/h, m/s or knots, mm or inches, hPa or inHg. Fine-tune any sensor against a trusted reference, and enter this year's rain from before you installed, so your totals are complete from day one.</p></div>
     <div class="card feat"><h3 data-icon="☀️">Solar and UV</h3><p>If your station has the Davis solar radiation or UV sensors, SkyPulse shows them (UV with its colour-coded risk level) and uploads them too.</p></div>
     <div class="card feat"><h3 data-icon="🔒">Private by design</h3><p>Everything runs on your own Wi-Fi. No account, no tracking, no cloud service, and it keeps working on your network if the internet drops.</p></div>
     <div class="card feat"><h3 data-icon="🔄">Updates itself</h3><p>New features install themselves overnight. Your settings are kept, and there's nothing to download.</p></div>
@@ -181,7 +182,7 @@
     <div class="card"><h3>A Davis wireless station</h3><p>Vantage Pro2 or Vantage Vue, wireless versions. SkyPulse works alongside your existing Davis console.</p></div>
     <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand.</p><div class="danger"><b>⚠ Important: order the right frequency.</b> It must match your Davis station. A receiver for the wrong frequency won't hear your station, and it can't be changed afterwards. Not sure? The frequency is printed on the label of your Davis console and outdoor transmitter.</div><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
     <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
-    <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
+    <div class="card"><h3>Also</h3><p>Two USB power supplies, the right cables, and a computer with Chrome or Edge for the one-time install:</p><ul><li><b>Receiver:</b> a <b>micro-USB</b> cable.</li><li><b>Display:</b> a <b>USB-C</b> cable.</li></ul><div class="danger"><b>⚠ Important: use USB data cables.</b> Many cables (especially ones that came with lights, toys or power banks) only charge and carry no data. With one of those the board powers on, but your computer can't see it and the install won't work.</div></div>
   </div>
 </section>
 
@@ -223,7 +224,8 @@
 
 <section id="install">
   <h2>Install</h2>
-  <p>Plug the board into your computer with a USB cable, then press its button below. Use Chrome or Edge on a computer; phones and Safari can't install firmware.</p>
+  <div class="danger"><b>⚠ Use a USB data cable, not a charge-only one.</b> The receiver uses <b>micro-USB</b>; the display uses <b>USB-C</b>. A charge-only cable lights the board up, but no device appears when you press Install. If that happens, swap the cable first.</div>
+  <p>Plug the board into your computer with its USB cable, then press its button below. Use Chrome or Edge on a computer; phones and Safari can't install firmware.</p>
   <div class="install">
     <div class="card">
       <div><h3>Receiver, 868 MHz</h3><span class="note">UK and Europe</span></div>
@@ -238,7 +240,7 @@
       <esp-web-install-button manifest="firmware/display/manifest.json"><button slot="activate">Install</button></esp-web-install-button>
     </div>
   </div>
-  <p class="note">If no device shows up, try another USB cable (some only charge). On Windows you may need the board's USB driver (CP210x or CH340).</p>
+  <p class="note">If no device shows up, it's almost always the cable: try a different one that you know carries data (one you've used to copy files to a phone works). On Windows you may need the board's USB driver (CP210x or CH340).</p>
 </section>
 
 <section id="setup">
