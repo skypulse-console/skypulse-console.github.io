@@ -1,21 +1,21 @@
 {
   "name": "SkyPulse display",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-P4",
       "parts": [
         {
-          "path": "skypulse-display-0.2.3.factory.bin",
+          "path": "skypulse-display-0.2.4.factory.bin",
           "offset": 0
         }
       ],
       "ota": {
-        "path": "skypulse-display-0.2.3.ota.bin",
-        "md5": "a8ac44566049f5c581e770b22548485b",
+        "path": "skypulse-display-0.2.4.ota.bin",
+        "md5": "5ef8d1be8f9bf72cfd91ed697cfa4775",
         "release_url": "https://skypulse-console.github.io/#updates",
-        "summary": "SkyPulse 0.2.3"
+        "summary": "SkyPulse 0.2.4"
       }
     }
   ]
