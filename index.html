@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyPulse: a live weather console for Davis wireless stations</title>
+<meta name="description" content="Turn two off-the-shelf boards into a live 7-inch weather console for your Davis Vantage Pro2 or Vantage Vue. Runs entirely on your own Wi-Fi.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #121b2e; --line: #22304d; --text: #e8eefb; --dim: #9fb0cf;
+    --accent: #5ab0ff; --warm: #ffcc66;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+  header.hero {
+    background: linear-gradient(180deg, rgba(11,18,32,.15), var(--bg)), url("skies/partly_dusk.jpg") center/cover;
+    padding: 90px 0 70px;
+  }
+  .brand { font-weight: 800; letter-spacing: .14em; font-size: 15px; color: var(--warm); text-transform: uppercase; }
+  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 10px 0 16px; }
+  .lead { font-size: 20px; color: #d5def0; max-width: 640px; }
+  .beta { display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 99px; background: rgba(255,204,102,.15); color: var(--warm); font-weight: 600; font-size: 15px; }
+  section { padding: 46px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 16px; }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card p { margin: 6px 0 0; color: var(--dim); }
+  ol.steps { padding-left: 22px; } ol.steps li { margin: 8px 0; }
+  .install { display: flex; flex-direction: column; gap: 14px; }
+  .install .card { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  esp-web-install-button button[slot="activate"], .btn {
+    background: var(--accent); color: #04101f; border: 0; border-radius: 10px; padding: 11px 20px; font: 600 16px system-ui, sans-serif; cursor: pointer;
+  }
+  .note { color: var(--dim); font-size: 15px; }
+  .warn { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.35); border-radius: 12px; padding: 14px 18px; }
+  footer { padding: 34px 0 60px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+  code { background: #1a2540; padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">SkyPulse</div>
+    <h1>A live weather console for your Davis station</h1>
+    <p class="lead">A 7-inch touchscreen showing your station's wind, rain, temperature and more over a sky that changes with the weather and the time of day. It runs on your own Wi-Fi, with no hub, no server and no account.</p>
+    <span class="beta">Beta: free while in testing</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="what">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Listens to your station</h3><p>A small receiver picks up your Davis transmitter's radio signal directly, just like the Davis console does.</p></div>
+    <div class="card"><h3>Live sky display</h3><p>Rain and snow animate when your rain gauge is tipping. The day, dusk and night skies follow the sun at your location.</p></div>
+    <div class="card"><h3>Forecast and charts</h3><p>A 4-day forecast, a rain alert, and 24-hour, 10-day and 12-month charts.</p></div>
+    <div class="card"><h3>Uploads, optionally</h3><p>The receiver can send your readings straight to Weather Underground, Weathercloud, Met Office WOW and PWSWeather.</p></div>
+  </div>
+</section>
+
+<section id="hardware">
+  <h2>What you need</h2>
+  <div class="grid">
+    <div class="card"><h3>A Davis wireless station</h3><p>Vantage Pro2 or Vantage Vue, wireless versions. SkyPulse works alongside your existing Davis console.</p></div>
+    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p></div>
+    <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p></div>
+    <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>Plug the board into your computer with a USB cable, then press its button below. Use Chrome or Edge on a computer; phones and Safari can't install firmware.</p>
+  <div class="install">
+    <div class="card">
+      <div><h3>Receiver, 868 MHz</h3><span class="note">UK and Europe</span></div>
+      <esp-web-install-button manifest="firmware/receiver-868/manifest.json"><button slot="activate">Install</button></esp-web-install-button>
+    </div>
+    <div class="card">
+      <div><h3>Receiver, 915 MHz</h3><span class="note">US, Canada, Australia, New Zealand</span></div>
+      <esp-web-install-button manifest="firmware/receiver-915/manifest.json"><button slot="activate">Install</button></esp-web-install-button>
+    </div>
+    <div class="card">
+      <div><h3>Display</h3><span class="note">Guition 7-inch, ESP32-P4</span></div>
+      <esp-web-install-button manifest="firmware/display/manifest.json"><button slot="activate">Install</button></esp-web-install-button>
+    </div>
+  </div>
+  <p class="note">If no device shows up, try another USB cable (some only charge). On Windows you may need the board's USB driver (CP210x or CH340).</p>
+</section>
+
+<section id="setup">
+  <h2>Set up</h2>
+  <h3>Receiver</h3>
+  <ol class="steps">
+    <li>Power it up. Its screen shows <b>SkyPulse Receiver Setup</b>.</li>
+    <li>On your phone, join the Wi-Fi hotspot <b>SkyPulse Receiver Setup</b> and choose your home Wi-Fi.</li>
+    <li>The receiver's screen then shows its address. Open it in a browser on your home Wi-Fi.</li>
+    <li>Enter your timezone, altitude, and latitude and longitude (two decimal places is plenty). The receiver finds your station's frequency band and transmitter by itself; you can also set the transmitter ID there.</li>
+    <li>Optional: enter your Weather Underground, Weathercloud, WOW or PWSWeather station ID and key.</li>
+  </ol>
+  <h3>Display</h3>
+  <ol class="steps">
+    <li>Power it up and join the hotspot <b>SkyPulse Display Setup</b> from your phone.</li>
+    <li>Choose your home Wi-Fi, the same network as the receiver. The display finds the receiver by itself.</li>
+  </ol>
+</section>
+
+<section id="updates">
+  <h2>Updates</h2>
+  <p>The receiver and display check this site once a day and install new versions by themselves. Each restarts in about a minute, and your settings are kept.</p>
+</section>
+
+<section id="pricing">
+  <h2>Beta and pricing</h2>
+  <div class="warn">
+    <p style="margin:0">SkyPulse is <b>free during the beta</b>. After the beta it will need a subscription, and the price will be announced before then. <b>Without an active subscription, SkyPulse stops working</b>: the display and receiver show a message instead of your weather. You'll always get plenty of notice before any charge.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <h2>Privacy</h2>
+  <p>Your readings stay on your own network. The devices only reach the internet to:</p>
+  <ul>
+    <li>check this site for updates and sky pictures;</li>
+    <li>get the time;</li>
+    <li>fetch the forecast from MET Norway, sending your location rounded to about 1 km;</li>
+    <li>upload to the weather websites you set up, if any.</li>
+  </ul>
+  <p>SkyPulse has no accounts, no tracking and no cloud service.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Forecast data from <a href="https://www.met.no/en">MET Norway</a> (CC BY 4.0). Davis radio frequency tables adapted from <a href="https://github.com/kobuki/VPTools">VPTools</a> (CC BY-SA 3.0). Built with <a href="https://esphome.io">ESPHome</a>.</p>
+    <p>SkyPulse is an independent product and is not affiliated with or endorsed by Davis Instruments. Vantage Pro2 and Vantage Vue are trademarks of Davis Instruments.</p>
+  </div>
+</footer>
+</body>
+</html>
