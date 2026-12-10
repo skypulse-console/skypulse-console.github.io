@@ -35,6 +35,8 @@
   esp-web-install-button button[slot="activate"], .btn {
     background: var(--accent); color: #04101f; border: 0; border-radius: 10px; padding: 11px 20px; font: 600 16px system-ui, sans-serif; cursor: pointer;
   }
+  .buy { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  a.btn { text-decoration: none; display: inline-block; }
   .note { color: var(--dim); font-size: 15px; }
   .warn { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.35); border-radius: 12px; padding: 14px 18px; }
   footer { padding: 34px 0 60px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
@@ -120,8 +122,15 @@
 <section id="pricing">
   <h2>Beta and pricing</h2>
   <div class="warn">
-    <p style="margin:0">SkyPulse is <b>free during the beta</b>. After the beta it will need a subscription, and the price will be announced before then. <b>Without an active subscription, SkyPulse stops working</b>: the display and receiver show a message instead of your weather. You'll always get plenty of notice before any charge.</p>
+    <p style="margin:0">SkyPulse is <b>free during the beta</b>. After the beta it needs a subscription: <b>£26.99 a year</b>, renewing yearly, cancel any time. <b>Without an active subscription, SkyPulse stops working</b>: the display and receiver show a message instead of your weather. You'll always get plenty of notice before any charge.</p>
     <p style="margin:10px 0 0">One subscription covers one receiver and any number of displays in your home. Moving to a new receiver? Press <b>Release licence</b> on the old one first.</p>
+  </div>
+  <div class="card buy" style="margin-top:16px">
+    <div>
+      <b>SkyPulse subscription</b> · £26.99 a year
+      <p id="buy-note">Subscriptions open when the beta ends. Until then, SkyPulse is free.</p>
+    </div>
+    <a id="buy-btn" class="btn" href="#" hidden>Subscribe</a>
   </div>
 </section>
 
@@ -145,5 +154,22 @@
     <p>SkyPulse is an independent product and is not affiliated with or endorsed by Davis Instruments. Vantage Pro2 and Vantage Vue are trademarks of Davis Instruments.</p>
   </div>
 </footer>
+<script>
+// The Subscribe button appears once licence.json has a "checkout_url".
+// Add ?checkout=test to the address to try Polar's test checkout (no real money).
+(function () {
+  var TEST = "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_BwBqBGZZRNDnbijL6AF6YH4CIoiupVvp1cQsY1c37v8/redirect";
+  var btn = document.getElementById("buy-btn"), note = document.getElementById("buy-note");
+  function show(url, test) {
+    btn.href = url; btn.hidden = false;
+    note.textContent = test
+      ? "TEST MODE: Polar test checkout. Use card 4242 4242 4242 4242; nothing is charged."
+      : "Secure checkout by Polar. Your licence key arrives by email straight away.";
+  }
+  if (/[?&]checkout=test\b/.test(location.search)) { show(TEST, true); return; }
+  fetch("licence.json", { cache: "no-store" }).then(function (r) { return r.json(); })
+    .then(function (c) { if (c.checkout_url) show(c.checkout_url, false); }).catch(function () {});
+})();
+</script>
 </body>
 </html>

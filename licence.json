@@ -1,4 +1,5 @@
 {
   "enforce": false,
-  "note": "SkyPulse subscription switch. false = free beta. Set to true (and push) when subscriptions start: receivers pick it up within a day."
+  "note": "SkyPulse subscription switch. false = free beta. Set to true (and push) when subscriptions start: receivers pick it up within a day. checkout_url: the live Polar checkout link; the website Subscribe button appears when it is set.",
+  "checkout_url": ""
 }
