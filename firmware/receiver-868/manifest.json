@@ -1,21 +1,21 @@
 {
   "name": "SkyPulse receiver (868 MHz: UK, Europe)",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "skypulse-receiver-868-0.2.2.factory.bin",
+          "path": "skypulse-receiver-868-0.2.3.factory.bin",
           "offset": 0
         }
       ],
       "ota": {
-        "path": "skypulse-receiver-868-0.2.2.ota.bin",
-        "md5": "9729dcd9c46eacfd43339fef471cf124",
+        "path": "skypulse-receiver-868-0.2.3.ota.bin",
+        "md5": "34458c453fdb54944b13744ca81c46d9",
         "release_url": "https://skypulse-console.github.io/#updates",
-        "summary": "SkyPulse 0.2.2"
+        "summary": "SkyPulse 0.2.3"
       }
     }
   ]

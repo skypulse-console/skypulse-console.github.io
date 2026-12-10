@@ -72,6 +72,13 @@
   .shots2 figure { margin: 0; }
   .shots2 figcaption { color: var(--dim); font-size: 15px; margin-top: 6px; }
   @media (max-width: 720px) { .shots2 { grid-template-columns: 1fr; } }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 10px 0 30px; align-items: start; }
+  .gallery.wide { grid-template-columns: repeat(2, 1fr); }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  .gallery img.phone { max-width: 260px; margin: 0 auto; max-height: 340px; object-fit: cover; object-position: top; }
+  .gallery figcaption { color: var(--dim); font-size: 15px; margin-top: 8px; }
+  @media (max-width: 720px) { .gallery, .gallery.wide { grid-template-columns: 1fr; } }
   img.shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   video.demo { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; background: #000; }
 </style>
@@ -250,6 +257,30 @@
     <li>Power it up and join the hotspot <b>SkyPulse Display Setup</b> from your phone.</li>
     <li>Choose your home Wi-Fi, the same network as the receiver. The display finds the receiver by itself.</li>
   </ol>
+</section>
+
+<section id="screens">
+  <h2>Every screen, step by step</h2>
+  <p>Nothing hidden: these are all the screens you'll see while setting up and using SkyPulse, drawn from the firmware itself with example readings.</p>
+
+  <h3>Receiver</h3>
+  <div class="gallery">
+    <figure><img src="media/screens/receiver-setup.png" alt="Receiver screen: Setup: on your phone, join the Wi-Fi network SkyPulse Receiver Setup and choose your Wi-Fi." loading="lazy"><figcaption><b>1. First power-up.</b> The receiver's screen asks you to join its setup hotspot.</figcaption></figure>
+    <figure><img class="phone" src="media/screens/phone-wifi-setup.png" alt="Phone page listing nearby Wi-Fi networks with boxes for the network name and password, and a Save button" loading="lazy"><figcaption><b>2. On your phone.</b> This page opens by itself. Tap your home Wi-Fi, enter its password and press Save.</figcaption></figure>
+    <figure><img src="media/screens/receiver-searching.png" alt="Receiver screen: Searching for station, Band EU, and its network address" loading="lazy"><figcaption><b>3. On your Wi-Fi.</b> It listens for your Davis station, trying each frequency band in turn.</figcaption></figure>
+    <figure><img src="media/screens/receiver-normal.png" alt="Receiver screen: 14.8 degrees, 11 mph, wind from 248 degrees gusting 17 mph, signal 97 percent, and its network address" loading="lazy"><figcaption><b>4. Station found.</b> Live temperature and wind, signal strength, and the address of its settings page.</figcaption></figure>
+    <figure><a href="media/screens/receiver-settings-full.jpg" target="_blank"><img class="phone" src="media/screens/receiver-settings-top.jpg" alt="The receiver's settings page: subscription, your station's region, transmitter and location settings, and upload accounts" loading="lazy"></a><figcaption><b>5. Settings page.</b> Type that address into a browser on your Wi-Fi. Paste your licence key, set your location and add upload accounts. <a href="media/screens/receiver-settings-full.jpg" target="_blank">See the whole page</a>.</figcaption></figure>
+    <figure><img src="media/screens/receiver-locked.png" alt="Receiver screen: SkyPulse subscription, Enter your licence key, Settings page and its address" loading="lazy"><figcaption><b>No active subscription.</b> Uploads pause and the screen says why, with the settings page address.</figcaption></figure>
+  </div>
+
+  <h3>Display</h3>
+  <div class="gallery wide">
+    <figure><img src="media/screens/display-setup.jpg" alt="Display: Set up your SkyPulse display. On your phone, join the Wi-Fi network SkyPulse Display Setup and choose your home Wi-Fi." loading="lazy"><figcaption><b>1. First power-up.</b> Join the display's setup hotspot. The phone page is the same as the receiver's (step 2 above).</figcaption></figure>
+    <figure><img src="media/screens/display-looking.jpg" alt="Display: Looking for your SkyPulse receiver, with what to check" loading="lazy"><figcaption><b>2. Finding the receiver.</b> It finds the receiver by itself. If it can't after a minute or two, it shows what to check.</figcaption></figure>
+    <figure><img src="media/skypulse-display-day.jpg" alt="The SkyPulse display showing live weather" loading="lazy"><figcaption><b>3. Working.</b> Live weather. Tap any reading for its chart.</figcaption></figure>
+    <figure><img src="media/screens/display-isslost.jpg" alt="Display with temperature, humidity and rain dimmed and an amber pill reading ISS LOST 4 MIN" loading="lazy"><figcaption><b>Transmitter not heard.</b> If the outdoor transmitter goes quiet, its readings dim and the top-right pill says for how long, so you never mistake old readings for live ones.</figcaption></figure>
+    <figure><img src="media/screens/display-locked.jpg" alt="Display: SkyPulse subscription, Subscription ended, with how to enter a licence key and where to renew" loading="lazy"><figcaption><b>No active subscription.</b> The display shows this instead of your weather, with how to fix it.</figcaption></figure>
+  </div>
 </section>
 
 <section id="updates">
