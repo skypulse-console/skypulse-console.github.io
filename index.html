@@ -149,9 +149,10 @@
     <tr><td>Solar radiation</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
     <tr><td>UV index</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
     <tr><td>Barometer (pressure)</td><td><span class="no">✗</span> not sent by the outdoor transmitter. Shows <b>area pressure</b> from MET Norway instead</td><td><span class="no">✗</span></td></tr>
+    <tr><td>Indoor temperature and humidity</td><td><span class="no">✗</span> measured inside the Davis console, not sent by the outdoor transmitter</td><td><span class="no">✗</span></td></tr>
   </table>
   <div class="warn" style="margin-top:16px">
-    <p style="margin:0"><b>Why no barometer?</b> Davis puts the barometer inside the indoor console, not in the outdoor transmitter, so pressure never comes over the radio. You have two options, and you can use both:</p>
+    <p style="margin:0"><b>Why no barometer or indoor readings?</b> Davis puts the barometer and the indoor temperature and humidity sensors inside the indoor console, not in the outdoor transmitter, so they never come over the radio. You have two options, and you can use both:</p>
     <ul style="margin:10px 0 0">
       <li><b>Area pressure on the display:</b> SkyPulse shows the sea-level pressure for your location from MET Norway, with its rising or falling trend. Nothing extra to set up.</li>
       <li><b>Keep your existing logger:</b> if your Davis console already uploads to Weather Underground and the others through a data logger, leave it running at a slower interval, such as every 15 minutes. It keeps sending your measured pressure, while SkyPulse adds the live 5-second readings. It's also a failsafe backup: if SkyPulse is ever offline, your station keeps uploading.</li>
