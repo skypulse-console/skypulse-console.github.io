@@ -40,6 +40,8 @@
   a.shop { font-weight: 600; }
   a.btn { text-decoration: none; display: inline-block; }
   .note { color: var(--dim); font-size: 15px; }
+  .danger { margin: 12px 0; padding: 12px 14px; border-radius: 10px; background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.55); color: #fecaca; }
+  .danger b { color: #f87171; display: block; margin-bottom: 4px; }
   .warn { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.35); border-radius: 12px; padding: 14px 18px; }
   footer { padding: 34px 0 60px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
   code { background: #1a2540; padding: 1px 6px; border-radius: 5px; }
@@ -165,7 +167,7 @@
   <h2>What you need</h2>
   <div class="grid">
     <div class="card"><h3>A Davis wireless station</h3><p>Vantage Pro2 or Vantage Vue, wireless versions. SkyPulse works alongside your existing Davis console.</p></div>
-    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
+    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand.</p><div class="danger"><b>⚠ Important: order the right frequency.</b> It must match your Davis station. A receiver for the wrong frequency won't hear your station, and it can't be changed afterwards. Not sure? The frequency is printed on the label of your Davis console and outdoor transmitter.</div><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
     <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
     <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
   </div>
