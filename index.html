@@ -36,6 +36,7 @@
     background: var(--accent); color: #04101f; border: 0; border-radius: 10px; padding: 11px 20px; font: 600 16px system-ui, sans-serif; cursor: pointer;
   }
   .buy { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  a.shop { font-weight: 600; }
   a.btn { text-decoration: none; display: inline-block; }
   .note { color: var(--dim); font-size: 15px; }
   .warn { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.35); border-radius: 12px; padding: 14px 18px; }
@@ -62,7 +63,7 @@
     <div class="card"><h3>Listens to your station</h3><p>A small receiver picks up your Davis transmitter's radio signal directly, just like the Davis console does.</p></div>
     <div class="card"><h3>Live sky display</h3><p>Rain and snow animate when your rain gauge is tipping. The day, dusk and night skies follow the sun at your location.</p></div>
     <div class="card"><h3>Forecast and charts</h3><p>A 4-day forecast, a rain alert, and 24-hour, 10-day and 12-month charts.</p></div>
-    <div class="card"><h3>Uploads, optionally</h3><p>The receiver can send your readings straight to Weather Underground, Weathercloud, Met Office WOW and PWSWeather.</p></div>
+    <div class="card"><h3>Uploads, optionally</h3><p>The receiver can send your readings straight to Weather Underground, Weathercloud and PWSWeather.</p></div>
   </div>
 </section>
 
@@ -70,8 +71,8 @@
   <h2>What you need</h2>
   <div class="grid">
     <div class="card"><h3>A Davis wireless station</h3><p>Vantage Pro2 or Vantage Vue, wireless versions. SkyPulse works alongside your existing Davis console.</p></div>
-    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p></div>
-    <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p></div>
+    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p></p><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
+    <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p></p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
     <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
   </div>
 </section>
@@ -105,7 +106,7 @@
     <li>The receiver's screen then shows its address. Open it in a browser on your home Wi-Fi.</li>
     <li>Under <b>Subscription</b>, paste the licence key from your SkyPulse receipt. (Not needed during the free beta.)</li>
     <li>Enter your timezone, altitude, and latitude and longitude (two decimal places is plenty). The receiver finds your station's frequency band and transmitter by itself; you can also set the transmitter ID there.</li>
-    <li>Optional: enter your Weather Underground, Weathercloud, WOW or PWSWeather station ID and key.</li>
+    <li>Optional: enter your Weather Underground, Weathercloud or PWSWeather station ID and key.</li>
   </ol>
   <h3>Display</h3>
   <ol class="steps">
