@@ -61,6 +61,7 @@
   details summary { cursor: pointer; font-weight: 600; }
   details p, details ul { color: var(--dim); margin: 10px 0 0; }
   .ok { color: #4ade80; font-weight: 700; }
+  video.demo { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; background: #000; }
 </style>
 </head>
 <body>
@@ -72,7 +73,7 @@
     <p class="lead">See every gust as it happens. SkyPulse picks up your Vantage Pro2 or Vantage Vue straight from the air and shows it on a bright touchscreen, over a sky that changes with the weather and the time of day. It also sends your readings to Weather Underground every 5 seconds. No hub, no PC left running, no cloud account.</p>
     <div class="cta">
       <a class="btn" href="#hardware">Get started</a>
-      <a class="btn ghost" href="#features">See what it does</a>
+      <a class="btn ghost" href="#demo">Watch it running</a>
     </div>
     <div class="stats">
       <div class="stat"><b>2.5 s</b><span>fresh readings from your station</span></div>
@@ -85,6 +86,12 @@
 </header>
 
 <main class="wrap">
+
+<section id="demo">
+  <h2>See it running</h2>
+  <p>A real SkyPulse display on a rainy December morning. The wind dial moves with every reading from the station.</p>
+  <video class="demo" src="media/skypulse-demo.mp4" poster="media/skypulse-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+</section>
 
 <section id="features">
   <h2>Why SkyPulse</h2>
@@ -126,7 +133,7 @@
     <tr><td>Rain and rain rate</td><td><span class="ok">✓</span> today, 10 days, 12 months, year</td><td><span class="ok">✓</span></td></tr>
     <tr><td>Solar radiation</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
     <tr><td>UV index</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
-    <tr><td>Pressure and 3-hour trend</td><td><span class="ok">✓</span> with the low-cost add-on below</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>Pressure and 3-hour trend</td><td><span class="ok">✓</span> for your area out of the box, or measured with the low-cost add-on</td><td>With the add-on</td></tr>
   </table>
 </section>
 
@@ -137,7 +144,7 @@
     <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
     <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
     <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
-    <div class="card"><h3>Optional: pressure sensor</h3><p>A <b>BME280</b> module (a few pounds) wired to the receiver with four wires adds barometric pressure and its trend. See the questions below.</p></div>
+    <div class="card"><h3>Optional: pressure sensor</h3><p>Area pressure works out of the box. For pressure measured at your home, and included in your uploads, add a <b>BME280</b> module (a few pounds) to the receiver with four wires. See <a href="#faq">Questions</a>.</p></div>
   </div>
 </section>
 
@@ -145,14 +152,13 @@
   <h2>Questions</h2>
   <details><summary>Does it work with solar radiation and UV sensors?</summary>
     <p>Yes. If your Vantage Pro2 has the Davis solar radiation sensor, UV sensor or both (as on the "Plus" models), SkyPulse picks them up automatically, shows them on the display and uploads them. Without them, those tiles simply show no reading.</p></details>
-  <details><summary>Why is pressure an add-on?</summary>
-    <p>Davis puts the barometer inside the indoor console, not in the outdoor transmitter, so it's never sent over the radio. SkyPulse solves this with a BME280 pressure sensor on the receiver:</p>
+  <details open><summary>How does SkyPulse show pressure?</summary>
+    <p>Davis puts the barometer inside the indoor console, not in the outdoor transmitter, so pressure is never sent over the radio. No receiver of the radio signal can get it. SkyPulse gives you two ways to see it:</p>
     <ul>
-      <li>wire it to the receiver's 3.3 V, GND, pin 21 (SDA) and pin 22 (SCL);</li>
-      <li>enter your altitude on the receiver's settings page, so it reports sea-level pressure like a forecast does;</li>
-      <li>the display then shows pressure with its 3-hour trend, and it's included in your uploads.</li>
+      <li><b>Out of the box: pressure for your area.</b> The display uses the sea-level pressure that MET Norway's weather model gives for your location, the same service as the forecast. It's labelled <b>Area pressure</b>, updates every 30 minutes, and shows its 3-hour trend once the display has been running for 3 hours. It's close to what a home barometer would read, and plenty to see whether pressure is rising or falling.</li>
+      <li><b>Measured at your home: the BME280 add-on.</b> A BME280 sensor (a few pounds) wired to the receiver's 3.3 V, GND, pin 21 (SDA) and pin 22 (SCL) measures pressure where you are. Enter your altitude on the receiver's settings page so it reports sea-level pressure. Once fitted, it takes over from the area pressure automatically, and the label changes to <b>Pressure</b>.</li>
     </ul>
-    <p>Make sure it's a BME280, not the similar-looking BMP280.</p></details>
+    <p>Only measured pressure is uploaded to Weather Underground and the other sites: SkyPulse never sends modelled pressure as if your station had measured it. When buying the sensor, make sure it's a BME280, not the similar-looking BMP280.</p></details>
   <details><summary>Does it replace my Davis console?</summary>
     <p>It can, but it doesn't have to. SkyPulse only listens, so your Davis console, WeatherLink logger and anything else keep working exactly as before.</p></details>
   <details><summary>What if my internet goes down?</summary>
@@ -227,7 +233,7 @@
   <ul>
     <li>check this site for updates and sky pictures;</li>
     <li>get the time;</li>
-    <li>fetch the forecast from MET Norway, sending your location rounded to about 1 km;</li>
+    <li>fetch the forecast and area pressure from MET Norway, sending your location rounded to about 1 km;</li>
     <li>upload to the weather websites you set up, if any.</li>
   </ul>
   <p>SkyPulse has no accounts, no tracking and no cloud service.</p>
