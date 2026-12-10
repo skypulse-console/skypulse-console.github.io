@@ -1,0 +1,4 @@
+{
+  "enforce": false,
+  "note": "SkyPulse subscription switch. false = free beta. Set to true (and push) when subscriptions start: receivers pick it up within a day."
+}
