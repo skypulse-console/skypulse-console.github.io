@@ -165,7 +165,7 @@
     btn.href = url; btn.hidden = false;
     note.textContent = test
       ? "TEST MODE: Polar test checkout. Use card 4242 4242 4242 4242; nothing is charged."
-      : "Secure checkout by Polar. Your licence key arrives by email straight away.";
+      : "Secure checkout by Polar. Your licence key arrives by email straight away. SkyPulse stays free during the beta, so there is no need to subscribe until the beta ends.";
   }
   if (/[?&]checkout=test\b/.test(location.search)) { show(TEST, true); return; }
   fetch("licence.json", { cache: "no-store" }).then(function (r) { return r.json(); })
