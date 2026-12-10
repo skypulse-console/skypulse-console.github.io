@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkyPulse: a live weather console for Davis wireless stations</title>
-<meta name="description" content="Turn two off-the-shelf boards into a live 7-inch weather console for your Davis Vantage Pro2 or Vantage Vue. Runs entirely on your own Wi-Fi.">
+<title>SkyPulse: a live 7-inch weather console for Davis Vantage Pro2 and Vue</title>
+<meta name="description" content="A live 7-inch weather console for Davis Vantage Pro2 and Vantage Vue: readings every 2.5 seconds, Weather Underground RapidFire uploads, a living sky, forecast and charts. No hub, no PC, no cloud.">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <style>
   :root {
@@ -42,6 +42,25 @@
   .warn { background: rgba(255,204,102,.08); border: 1px solid rgba(255,204,102,.35); border-radius: 12px; padding: 14px 18px; }
   footer { padding: 34px 0 60px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
   code { background: #1a2540; padding: 1px 6px; border-radius: 5px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.35); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 34px; }
+  .stat { background: rgba(11,18,32,.55); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(6px); }
+  .stat b { display: block; font-size: 28px; color: var(--warm); line-height: 1.1; }
+  .stat span { color: #d5def0; font-size: 15px; }
+  .feat h3::before { content: attr(data-icon); margin-right: 8px; }
+  .skies { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 18px; }
+  .skies figure { margin: 0; position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; }
+  .skies img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .skies figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 13px; font-weight: 600; text-shadow: 0 1px 3px #000; }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 16px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.cmp th { color: var(--dim); font-weight: 600; }
+  table.cmp td:first-child { color: var(--dim); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p, details ul { color: var(--dim); margin: 10px 0 0; }
+  .ok { color: #4ade80; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -49,32 +68,99 @@
 <header class="hero">
   <div class="wrap">
     <div class="brand">SkyPulse</div>
-    <h1>A live weather console for your Davis station</h1>
-    <p class="lead">A 7-inch touchscreen showing your station's wind, rain, temperature and more over a sky that changes with the weather and the time of day. It runs on your own Wi-Fi, with no hub, no server and no account.</p>
+    <h1>Your Davis station, live on a 7-inch screen</h1>
+    <p class="lead">See every gust as it happens. SkyPulse picks up your Vantage Pro2 or Vantage Vue straight from the air and shows it on a bright touchscreen, over a sky that changes with the weather and the time of day. It also sends your readings to Weather Underground every 5 seconds. No hub, no PC left running, no cloud account.</p>
+    <div class="cta">
+      <a class="btn" href="#hardware">Get started</a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2.5 s</b><span>fresh readings from your station</span></div>
+      <div class="stat"><b>5 s</b><span>Weather Underground RapidFire uploads</span></div>
+      <div class="stat"><b>0</b><span>hubs, PCs or cloud accounts needed</span></div>
+      <div class="stat"><b>£26.99</b><span>a year after the free beta</span></div>
+    </div>
     <span class="beta">Beta: free while in testing</span>
   </div>
 </header>
 
 <main class="wrap">
 
-<section id="what">
-  <h2>What it does</h2>
+<section id="features">
+  <h2>Why SkyPulse</h2>
   <div class="grid">
-    <div class="card"><h3>Listens to your station</h3><p>A small receiver picks up your Davis transmitter's radio signal directly, just like the Davis console does.</p></div>
-    <div class="card"><h3>Live sky display</h3><p>Rain and snow animate when your rain gauge is tipping. The day, dusk and night skies follow the sun at your location.</p></div>
-    <div class="card"><h3>Forecast and charts</h3><p>A 4-day forecast, a rain alert, and 24-hour, 10-day and 12-month charts.</p></div>
-    <div class="card"><h3>Uploads, optionally</h3><p>The receiver can send your readings straight to Weather Underground, Weathercloud and PWSWeather.</p></div>
+    <div class="card feat"><h3 data-icon="⚡">Truly live</h3><p>Your Davis transmitter sends a reading every 2.5 seconds, and the screen updates with each one. Wind speed and direction move in real time, not once a minute.</p></div>
+    <div class="card feat"><h3 data-icon="🌐">Weather Underground RapidFire</h3><p>Uploads every 5 seconds, so your station page shows live wind and rain. It also uploads to Weathercloud (every 10 minutes) and PWSWeather (every 5 minutes), all at once.</p></div>
+    <div class="card feat"><h3 data-icon="📡">Straight from the air</h3><p>The receiver listens to your Davis transmitter directly, like a second Davis console. Nothing plugs into your station, and your existing console keeps working.</p></div>
+    <div class="card feat"><h3 data-icon="🔎">Finds your station by itself</h3><p>It works out your frequency band and transmitter ID on its own, and shows how well it's receiving your station.</p></div>
+    <div class="card feat"><h3 data-icon="🌤️">A living sky</h3><p>16 sky scenes for day, dusk and night, clear to stormy. Rain and snow animate when your gauge is tipping, and the light follows the sun at your exact location.</p></div>
+    <div class="card feat"><h3 data-icon="📅">Forecast and rain alerts</h3><p>A 4-day forecast for your location, plus a warning when rain is due in the next 3 hours. Your own sensors correct it: measured sunshine and rain beat the forecast.</p></div>
+    <div class="card feat"><h3 data-icon="📈">Charts and records</h3><p>24-hour charts of temperature, humidity, wind and pressure. Rain for the last 10 days and 12 months. Today's top gust and when it happened, and the heaviest rain rate.</p></div>
+    <div class="card feat"><h3 data-icon="☀️">Solar and UV</h3><p>If your station has the Davis solar radiation or UV sensors, SkyPulse shows them (UV with its colour-coded risk level) and uploads them too.</p></div>
+    <div class="card feat"><h3 data-icon="🔒">Private by design</h3><p>Everything runs on your own Wi-Fi. No account, no tracking, no cloud service, and it keeps working on your network if the internet drops.</p></div>
+    <div class="card feat"><h3 data-icon="🔄">Updates itself</h3><p>New features install themselves overnight. Your settings are kept, and there's nothing to download.</p></div>
+    <div class="card feat"><h3 data-icon="🏠">More screens, one subscription</h3><p>Put displays in the kitchen, office and bedroom. One receiver feeds them all.</p></div>
+    <div class="card feat"><h3 data-icon="🛠️">About £60 of hardware</h3><p>Two ready-made boards from AliExpress, no soldering for the basic setup, and a one-click install from this page.</p></div>
   </div>
+</section>
+
+<section id="skies">
+  <h2>The sky matches yours</h2>
+  <p>The background follows the conditions and the sun at your location, all day and night.</p>
+  <div class="skies">
+    <figure><img src="skies/clear_day.jpg" alt="Clear day sky" loading="lazy"><figcaption>Clear</figcaption></figure>
+    <figure><img src="skies/partly_dusk.jpg" alt="Partly cloudy dusk sky" loading="lazy"><figcaption>Dusk</figcaption></figure>
+    <figure><img src="skies/rain_day.jpg" alt="Rainy sky" loading="lazy"><figcaption>Rain</figcaption></figure>
+    <figure><img src="skies/storm_day.jpg" alt="Stormy sky" loading="lazy"><figcaption>Storm</figcaption></figure>
+    <figure><img src="skies/snow_day.jpg" alt="Snowy sky" loading="lazy"><figcaption>Snow</figcaption></figure>
+    <figure><img src="skies/clear_night.jpg" alt="Clear night sky" loading="lazy"><figcaption>Night</figcaption></figure>
+  </div>
+</section>
+
+<section id="measures">
+  <h2>Everything your station measures</h2>
+  <table class="cmp">
+    <tr><th>Reading</th><th>On the screen</th><th>Uploaded</th></tr>
+    <tr><td>Temperature, humidity, dew point</td><td><span class="ok">✓</span> with 24-hour charts</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>Wind speed, direction, gusts</td><td><span class="ok">✓</span> live every 2.5 s, top gust and time</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>Rain and rain rate</td><td><span class="ok">✓</span> today, 10 days, 12 months, year</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>Solar radiation</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>UV index</td><td><span class="ok">✓</span> if your station has the sensor</td><td><span class="ok">✓</span></td></tr>
+    <tr><td>Pressure and 3-hour trend</td><td><span class="ok">✓</span> with the low-cost add-on below</td><td><span class="ok">✓</span></td></tr>
+  </table>
 </section>
 
 <section id="hardware">
   <h2>What you need</h2>
   <div class="grid">
     <div class="card"><h3>A Davis wireless station</h3><p>Vantage Pro2 or Vantage Vue, wireless versions. SkyPulse works alongside your existing Davis console.</p></div>
-    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p></p><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
-    <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p></p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
+    <div class="card"><h3>Receiver</h3><p>LilyGO T3 LoRa32 V1.6.1 with the built-in screen. Buy the <b>868 MHz</b> version for the UK and Europe, or the <b>915 MHz</b> version for the US, Canada, Australia and New Zealand. It must match your Davis station's frequency.</p><p><a class="shop" href="https://www.aliexpress.com/item/1005007659670298.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> Choose the <b>SX1276</b> 868 or 915 MHz version.</p></div>
+    <div class="card"><h3>Display</h3><p>Guition JC1060P470: 7-inch 1024×600 touchscreen (ESP32-P4).</p><p><a class="shop" href="https://www.aliexpress.com/item/1005010023056143.html" target="_blank" rel="noopener nofollow">Buy on AliExpress →</a> The <b>JC1060P470</b> 7-inch board.</p></div>
     <div class="card"><h3>Also</h3><p>Two USB power supplies, a USB data cable, and a computer with Chrome or Edge for the one-time install.</p></div>
+    <div class="card"><h3>Optional: pressure sensor</h3><p>A <b>BME280</b> module (a few pounds) wired to the receiver with four wires adds barometric pressure and its trend. See the questions below.</p></div>
   </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Does it work with solar radiation and UV sensors?</summary>
+    <p>Yes. If your Vantage Pro2 has the Davis solar radiation sensor, UV sensor or both (as on the "Plus" models), SkyPulse picks them up automatically, shows them on the display and uploads them. Without them, those tiles simply show no reading.</p></details>
+  <details><summary>Why is pressure an add-on?</summary>
+    <p>Davis puts the barometer inside the indoor console, not in the outdoor transmitter, so it's never sent over the radio. SkyPulse solves this with a BME280 pressure sensor on the receiver:</p>
+    <ul>
+      <li>wire it to the receiver's 3.3 V, GND, pin 21 (SDA) and pin 22 (SCL);</li>
+      <li>enter your altitude on the receiver's settings page, so it reports sea-level pressure like a forecast does;</li>
+      <li>the display then shows pressure with its 3-hour trend, and it's included in your uploads.</li>
+    </ul>
+    <p>Make sure it's a BME280, not the similar-looking BMP280.</p></details>
+  <details><summary>Does it replace my Davis console?</summary>
+    <p>It can, but it doesn't have to. SkyPulse only listens, so your Davis console, WeatherLink logger and anything else keep working exactly as before.</p></details>
+  <details><summary>What if my internet goes down?</summary>
+    <p>The display keeps showing live readings from the receiver over your home Wi-Fi. Only the forecast and uploads pause until the internet is back.</p></details>
+  <details><summary>Does it work with a cabled station or a WeatherLink Live?</summary>
+    <p>It needs a <b>wireless</b> Vantage Pro2 or Vantage Vue transmitter, because it picks up the radio signal directly. Cabled stations won't work. If you have a WeatherLink Live with a wireless transmitter, SkyPulse works alongside it.</p></details>
+  <details><summary>What happens if I stop subscribing?</summary>
+    <p>The receiver and display stop showing and uploading your weather, and show a message instead. Subscribe again at any time and they carry on, with your settings kept.</p></details>
 </section>
 
 <section id="install">
