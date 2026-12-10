@@ -13,7 +13,7 @@
       ],
       "ota": {
         "path": "skypulse-receiver-915-0.2.2.ota.bin",
-        "md5": "5cad6eba8b9ff8d0e836bcf0a4ba3a37",
+        "md5": "8c96e9b11cc56cf38cb64b7d8ffe58b9",
         "release_url": "https://skypulse-console.github.io/#updates",
         "summary": "SkyPulse 0.2.2"
       }

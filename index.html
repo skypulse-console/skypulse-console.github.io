@@ -65,6 +65,10 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: center; }
   .split img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+  .shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .shots2 figure { margin: 0; }
+  .shots2 figcaption { color: var(--dim); font-size: 15px; margin-top: 6px; }
+  @media (max-width: 720px) { .shots2 { grid-template-columns: 1fr; } }
   img.shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   video.demo { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; background: #000; }
 </style>
@@ -94,9 +98,13 @@
 
 <section id="demo">
   <h2>See it running</h2>
-  <p>This is what your display shows, drawn from the SkyPulse firmware with example readings:</p>
-  <img class="shot" src="media/skypulse-display-render.jpg" alt="The SkyPulse display: time and date, a 4-day forecast, partly cloudy, 14.8 degrees, area pressure 1018 hPa rising slowly, UV 3, a wind compass showing 11 mph from the west-south-west, and gust, rain and monthly totals along the bottom">
-  <p class="note" style="margin:8px 0 26px">Example readings. The sky behind changes with your weather and the time of day.</p>
+  <p>This is what your display shows, drawn from the SkyPulse firmware with example readings. The sky, the falling rain or snow, and the icons all follow your own weather.</p>
+  <img class="shot" src="media/skypulse-display-day.jpg" alt="The SkyPulse display on a partly cloudy spring afternoon: 14.8 degrees, a 4-day forecast, area pressure 1018 hPa rising slowly, UV 3, wind 11 mph from the west-south-west, and gust and rain totals along the bottom">
+  <div class="shots2">
+    <figure><img class="shot" src="media/skypulse-display-snow.jpg" alt="The SkyPulse display in snow: falling snowflakes over a grey winter sky, minus 1.4 degrees, wind 14 mph from the north-north-east" loading="lazy"><figcaption>Snow: flakes fall over a winter sky</figcaption></figure>
+    <figure><img class="shot" src="media/skypulse-display-storm.jpg" alt="The SkyPulse display in a thunderstorm: heavy rain falling over a dark sky, 19.6 degrees, wind 27 mph gusting 38, rain rate 18.4 mm per hour" loading="lazy"><figcaption>Thunderstorm: heavy rain when your gauge is tipping fast</figcaption></figure>
+  </div>
+  <p class="note" style="margin:8px 0 26px">Example readings.</p>
   <p>And here's one running live on a rainy December morning. It's an early build, so a few labels differ slightly. The wind dial moves with every reading from the station.</p>
   <video class="demo" src="media/skypulse-demo.mp4" poster="media/skypulse-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
 </section>
