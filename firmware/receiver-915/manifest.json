@@ -1,21 +1,21 @@
 {
   "name": "SkyPulse receiver (915 MHz: US, Canada, Australia, NZ)",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "skypulse-receiver-915-0.2.1.factory.bin",
+          "path": "skypulse-receiver-915-0.2.2.factory.bin",
           "offset": 0
         }
       ],
       "ota": {
-        "path": "skypulse-receiver-915-0.2.1.ota.bin",
-        "md5": "914973645ed362df2011b7be94964a0a",
+        "path": "skypulse-receiver-915-0.2.2.ota.bin",
+        "md5": "5cad6eba8b9ff8d0e836bcf0a4ba3a37",
         "release_url": "https://skypulse-console.github.io/#updates",
-        "summary": "SkyPulse 0.2.1"
+        "summary": "SkyPulse 0.2.2"
       }
     }
   ]

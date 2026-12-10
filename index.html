@@ -64,6 +64,7 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: center; }
   .split img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+  img.shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
   video.demo { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; background: #000; }
 </style>
 </head>
@@ -92,7 +93,10 @@
 
 <section id="demo">
   <h2>See it running</h2>
-  <p>A real SkyPulse display on a rainy December morning. The wind dial moves with every reading from the station.</p>
+  <p>This is what your display shows, drawn from the SkyPulse firmware with example readings:</p>
+  <img class="shot" src="media/skypulse-display-render.jpg" alt="The SkyPulse display: time and date, a 4-day forecast, partly cloudy, 14.8 degrees, area pressure 1018 hPa rising slowly, UV 3, a wind compass showing 11 mph from the west-south-west, and gust, rain and monthly totals along the bottom">
+  <p class="note" style="margin:8px 0 26px">Example readings. The sky behind changes with your weather and the time of day.</p>
+  <p>And here's one running live on a rainy December morning. It's an early build, so a few labels differ slightly. The wind dial moves with every reading from the station.</p>
   <video class="demo" src="media/skypulse-demo.mp4" poster="media/skypulse-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
 </section>
 
@@ -155,7 +159,8 @@
   <div class="split">
     <img src="media/skypulse-receiver.jpg" alt="The SkyPulse receiver: a small LilyGO board with its antenna and screen showing live wind, temperature and reception" loading="lazy">
     <div>
-      <p>This is the receiver: a small board with its own antenna and a screen showing the latest wind, temperature and how well it's hearing your station.</p>
+      <p>This is the receiver: a small board with its own antenna and a screen showing the latest temperature, wind and how well it's hearing your station. (The photo shows an early build; the current screen is below.)</p>
+      <img class="shot" src="media/skypulse-receiver-screen.png" alt="The receiver's small screen: 14.8 degrees and 11 mph on the top line, then wind from 248 degrees gusting 17 mph, signal 97 percent at minus 71 dBm, and its network address" style="max-width:360px;margin:6px 0 14px">
       <p><b>It doesn't need to be next to the display.</b> Put it wherever it gets the best signal from your outdoor transmitter, such as an upstairs windowsill or the side of the house nearest the station. It only needs:</p>
       <ul>
         <li>to be within radio range of your Davis transmitter;</li>
